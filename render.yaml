@@ -1,0 +1,48 @@
+# Render Blueprint for NEXORA AI (one long-running Node web service).
+# The alert scheduler, the company-universe cache and the NSE MCP connection need
+# a long-running process, so the backend runs as a Render web service, not as
+# serverless functions. The Vercel frontend calls this service through CORS.
+services:
+  - type: web
+    name: nexora-ai-api
+    runtime: node
+    plan: starter
+    region: singapore
+    buildCommand: npm ci --omit=dev
+    startCommand: npm start
+    healthCheckPath: /api/health
+    disk:
+      name: nexora-data
+      mountPath: /data
+      sizeGB: 1
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: HOST
+        value: "0.0.0.0"
+      - key: DATA_DIR
+        value: /data
+      - key: NSE_CM_URL
+        value: https://mcp.nseindia.in/cmmkt/mcp
+      - key: NSE_BHAVCOPY_URL
+        value: https://mcp.nseindia.in/bhavcopy/cm/mcp
+      - key: WATCHLIST
+        value: RELIANCE,TCS,HDFCBANK,ICICIBANK,INFY,SBIN,BHARTIARTL,ITC
+      - key: CACHE_TTL_SECONDS
+        value: "60"
+      - key: SCAN_TTL_MINUTES
+        value: "15"
+      - key: ALERT_INTERVAL_SECONDS
+        value: "60"
+      # Render asks for these two values when the Blueprint is created.
+      # ALLOWED_ORIGINS: your Vercel address, e.g. https://nexora-ai.vercel.app
+      # (https://*.vercel.app also works and covers preview addresses).
+      # LLM_API_KEY: optional. Leave empty to stay in Guided mode.
+      - key: ALLOWED_ORIGINS
+        sync: false
+      - key: LLM_API_KEY
+        sync: false
+      - key: LLM_BASE_URL
+        value: https://api.openai.com/v1
+      - key: LLM_MODEL
+        value: gpt-4o-mini

@@ -1,0 +1,19 @@
+{
+  "name": "nexora-ai",
+  "version": "2.0.0",
+  "private": true,
+  "description": "NEXORA AI — AI-Powered NSE Market Intelligence. Official NSE MCP data, stock analyzer, AI signals, screener, heatmap, virtual portfolio, alerts, backtesting and assistant.",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node server.mjs",
+    "dev": "node --watch server.mjs",
+    "probe": "node scripts/probe.mjs",
+    "check": "node --check server.mjs && node --check lib/analysis.mjs && node --check lib/assistant.mjs && node --check lib/assistant-mr.mjs && node --check lib/universe.mjs && node --check lib/backtest.mjs && node --check lib/trading.mjs && node --check lib/store.mjs && node --check public/js/core.js && node --check public/js/i18n.js && node --check public/js/app.js && node --check public/js/pages.js && node --check public/js/home.js && node --check public/js/watchlist.js && node --check public/js/ai.js"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.3"
+  }
+}
