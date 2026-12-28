@@ -12,4 +12,5 @@
 //    (or to https://*.vercel.app).
 //
 // This file is public. Put API keys only in backend environment variables.
-window.NEXORA_CONFIG = { apiBase: "https://nexora-ai-api.onrender.com" };
+
+window.NEXORA_CONFIG = { apiBase: "[https://nexora-ai-yrmv.onrender.com](https://nexora-ai-yrmv.onrender.com)" };
