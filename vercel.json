@@ -5,9 +5,8 @@
   "buildCommand": "",
   "installCommand": "",
   "outputDirectory": "public",
-  "cleanUrls": true,
   "rewrites": [
-    { "source": "/((?!api/)[^.]*)", "destination": "/index.html" }
+    { "source": "/((?!api/).*)", "destination": "/index.html" }
   ],
   "headers": [
     {
